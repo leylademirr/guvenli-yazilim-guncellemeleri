@@ -60,37 +60,12 @@ result = install(pkg, pub)
 status = "GEÇTİ" if result.startswith(expected) else "KALDI"
 print(f"| {name} | {expected} | {result} | {status} |")
 
-Test
-Beklenen
-Bulgu
-Sonuç
+# Test Sonuçları: Beklenen vs Bulgu
 
-1. Geçerli imzalı güncelleme (1.3.0)
-ACCEPT
-ACCEPT: imza geçerli, sürüm yeni -> kuruldu
-GEÇTİ
-
-2. Bozulmuş dosya
-REJECT
-REJECT: imza geçersiz
-GEÇTİ
-
-3. Sahte anahtarla imzalı
-REJECT
-REJECT: imza geçersiz
-GEÇTİ
-
-4. Eski sürüme düşürme (1.1.0)
-REJECT
-REJECT: eski/aynı sürüm (rollback koruması)
-GEÇTİ
-
-5. Aynı sürüm tekrar (1.2.0)
-REJECT
-REJECT: eski/aynı sürüm (rollback koruması)
-GEÇTİ
-
-
-
-
-
+| Test | Beklenen | Bulgu | Sonuç |
+|---|---|---|---|
+| 1. Geçerli imzalı güncelleme (1.3.0) | ACCEPT | ACCEPT: imza geçerli, sürüm yeni -> kuruldu | GEÇTİ |
+| 2. Bozulmuş dosya | REJECT | REJECT: imza geçersiz | GEÇTİ |
+| 3. Sahte anahtarla imzalı | REJECT | REJECT: imza geçersiz | GEÇTİ |
+| 4. Eski sürüme düşürme (1.1.0) | REJECT | REJECT: eski/aynı sürüm (rollback koruması) | GEÇTİ |
+| 5. Aynı sürüm tekrar (1.2.0) | REJECT | REJECT: eski/aynı sürüm (rollback koruması) | GEÇTİ |
